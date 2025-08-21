@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ваше Имя — веб‑визитка</title>
+  <meta name="description" content="Короткое описание: чем вы занимаетесь и кому можете помочь." />
+  <meta property="og:title" content="Ваше Имя — веб‑визитка" />
+  <meta property="og:description" content="Начинающий фронтенд‑разработчик: делаю аккуратные и быстрые сайты." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" /> <!-- при наличии изображения превью укажите ссылку -->
+
+  <!-- Шрифт: можно заменить на любой другой Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f8fafc; --text:#0f172a; --muted:#475569; --card:#ffffff; --accent:#2563eb; --border:#e2e8f0;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220; --text:#e2e8f0; --muted:#94a3b8; --card:#0f172a; --accent:#60a5fa; --border:#1f2937;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6}
+
+    .container{max-width:960px; margin:0 auto; padding:24px}
+
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; position:sticky; top:0; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--border); z-index:50}
+    .nav a{color:var(--muted); text-decoration:none; margin:0 8px}
+    .nav a:hover,.nav a:focus{color:var(--text)}
+
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px; border:1px solid var(--border); background:var(--card); text-decoration:none; color:var(--text)}
+    .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:center; padding:48px 0}
+    .hero h1{font-size:clamp(28px, 5vw, 48px); line-height:1.1; margin:0 0 12px}
+    .hero p{color:var(--muted); margin:0 0 20px}
+
+    .card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 1px 0 rgba(0,0,0,.04)}
+
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr} .grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr}}
+
+    .section{padding:40px 0}
+    .section h2{font-size:24px; margin:0 0 16px}
+
+    .badge{font-size:12px; border:1px solid var(--border); padding:4px 8px; border-radius:999px; color:var(--muted)}
+    .footer{padding:32px 0; color:var(--muted); font-size:14px; border-top:1px solid var(--border)}
+
+    .skip-link{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden}
+    .skip-link:focus{left:12px; top:12px; width:auto; height:auto; padding:8px 12px; background:var(--accent); color:#fff; border-radius:8px; z-index:1000}
+
+    ul.social{display:flex; gap:12px; padding:0; margin:0; list-style:none}
+    .tag{font-size:12px; background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); padding:4px 8px; border-radius:999px}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Пропустить к основному содержимому</a>
+
+  <header class="container nav" role="banner" aria-label="Основная навигация">
+    <strong><!-- Ваше имя/логотип -->Ваше Имя</strong>
+    <nav aria-label="Навигация">
+      <a href="#about">Обо мне</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <button id="theme-toggle" class="btn" aria-label="Переключить тему">
+      <span id="theme-label">Тёмная</span>
+    </button>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <div>
+        <h1>Привет! Я начинающий фронтенд‑разработчик</h1>
+        <p>Делаю аккуратные и быстрые сайты на HTML, CSS и JavaScript. Ищу первые проекты и стажировки.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn primary" href="#contact">Связаться</a>
+          <a class="btn" href="#" target="_blank" rel="noopener">Резюме (PDF)</a>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
+          <span class="badge">HTML</span>
+          <span class="badge">CSS</span>
+          <span class="badge">JavaScript</span>
+        </div>
+      </div>
+      <aside class="card">
+        <h3 style="margin-top:0">Чем могу помочь</h3>
+        <ul>
+          <li>Верстка адаптивных страниц</li>
+          <li>Лендинги и визитки</li>
+          <li>Подключение форм и аналитики</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="about" class="section">
+      <h2>Обо мне</h2>
+      <p>Короткий абзац о себе: чему учитесь, чем интересуетесь, какие инструменты используете. Добавьте немного личного — это делает сайт живее.</p>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Проекты</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="tag">Пет‑проект</div>
+          <h3 style="margin-bottom:8px">Название проекта</h3>
+          <p class="muted">В 1–2 предложениях опишите задачу и результат. Добавьте ссылку на демо и исходники.</p>
+          <p>
+            <a class="btn" href="#" target="_blank" rel="noopener">Демо</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </article>
+        <article class="card">
+          <div class="tag">Учебный</div>
+          <h3 style="margin-bottom:8px">Название проекта</h3>
+          <p class="muted">Краткое описание.</p>
+          <p><a class="btn" href="#" target="_blank" rel="noopener">Подробнее</a></p>
+        </article>
+        <article class="card">
+          <div class="tag">Фриланс</div>
+          <h3 style="margin-bottom:8px">Название проекта</h3>
+          <p class="muted">Краткое описание.</p>
+          <p><a class="btn" href="#" target="_blank" rel="noopener">Кейс</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Контакты</h2>
+      <p>Пишите на <a href="mailto:you@example.com">you@example.com</a> или в соцсети:</p>
+      <ul class="social" aria-label="Социальные сети">
+        <li><a href="#" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span id="year"></span> © Ваше Имя. Сделано с любовью к вебу.
+  </footer>
+
+  <script>
+    // Тема: сохраняем в localStorage и учитываем системные настройки
+    (() => {
+      const root = document.documentElement;
+      const storageKey = 'theme';
+      const prefersDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const getPref = () => localStorage.getItem(storageKey) || (prefersDark() ? 'dark' : 'light');
+      const apply = (t) => {
+        root.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        document.getElementById('theme-label').textContent = t === 'dark' ? 'Светлая' : 'Тёмная';
+      };
+      let current = getPref();
+      apply(current);
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        current = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(storageKey, current);
+        apply(current);
+      });
+    })();
+
+    // Год в футере
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
